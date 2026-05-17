@@ -95,6 +95,94 @@ const bounceClick = keyframes`
   100% { transform: scale(1); }
 `;
 
+/* ─── CTA Group ─── */
+
+const CTAGroup = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+
+  @media (max-width: 768px) {
+    margin-top: 40px;
+  }
+`;
+
+/* ─── Marquee ─── */
+
+const marqueeScroll = keyframes`
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+`;
+
+const MarqueeWrapper = styled.div`
+  width: 520px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 0.6rem;
+  height: 2rem;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 25%,
+    black 75%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 25%,
+    black 75%,
+    transparent 100%
+  );
+
+  @media (max-width: 768px) {
+    width: 92vw;
+    height: 1.7rem;
+    margin-bottom: 0.5rem;
+  }
+`;
+
+const MarqueeTrack = styled.div`
+  display: flex;
+  width: max-content;
+  animation: ${marqueeScroll} 22s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const MarqueeItem = styled.span`
+  color: #ff6a00;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  padding: 0 0.85rem;
+  line-height: 2rem;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+    padding: 0 0.65rem;
+    line-height: 1.7rem;
+  }
+`;
+
+const MarqueeSep = styled.span`
+  color: rgba(255, 106, 0, 0.3);
+  font-size: 0.45rem;
+  line-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    line-height: 1.7rem;
+    font-size: 0.4rem;
+  }
+`;
+
 const CTAAnchor = styled.a`
   background: repeating-linear-gradient(
     to bottom,
@@ -112,8 +200,7 @@ const CTAAnchor = styled.a`
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
-  margin-top: 30px;
-  box-shadow: 
+  box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
     0 2px 8px rgba(0, 0, 0, 0.3);
@@ -124,11 +211,10 @@ const CTAAnchor = styled.a`
     font-size: 1rem;
     padding: 1rem 2.5rem;
     border-radius: 8px;
-    margin-top: 40px;
   }
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -151,7 +237,7 @@ const CTAAnchor = styled.a`
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 
+    box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       inset 0 -1px 0 rgba(0, 0, 0, 0.3),
       0 4px 12px rgba(0, 0, 0, 0.4);
@@ -164,7 +250,10 @@ const CTAAnchor = styled.a`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
     animation: none !important;
-    &:hover { transform: none; box-shadow: none; }
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
 `;
 
@@ -222,41 +311,54 @@ const Address = styled.a`
   }
 `;
 
+// Marquee content — rendered twice in the track for seamless loop
+const MARQUEE_TEXT = "AS LOW AS $45";
+const REPEAT_COUNT = 12;
+
+const MarqueeContent = () => (
+  <>
+    {Array.from({ length: REPEAT_COUNT }).map((_, i) => (
+      <span key={i} style={{ display: "inline-flex", alignItems: "center" }}>
+        <MarqueeItem>{MARQUEE_TEXT}</MarqueeItem>
+        <MarqueeSep>&#9670;</MarqueeSep>
+      </span>
+    ))}
+  </>
+);
+
 // Component
 const Hero = () => {
   const videoRef = useRef(null);
   const [clicked, setClicked] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Detect mobile screen size
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Auto-play video
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    
+
     const tryPlay = () => v.play().catch(() => {});
-    
+
     if (document.readyState === "complete") {
       tryPlay();
     } else {
       window.addEventListener("load", tryPlay, { once: true });
     }
-  }, [isMobile]); // Re-run when isMobile changes
+  }, [isMobile]);
 
   const handleCTAClick = () => {
     setClicked(true);
-    
+
     if (window.gtag) {
       window.gtag("event", "reserve_now_click", {
         event_category: "engagement",
@@ -276,11 +378,11 @@ const Hero = () => {
         playsInline
         poster={heroPoster}
         preload="auto"
-        key={isMobile ? 'mobile' : 'desktop'} // Force re-render on video change
+        key={isMobile ? "mobile" : "desktop"}
       >
-        <source 
-          src={isMobile ? heroVideoMobile : heroVideoDesktop} 
-          type="video/mp4" 
+        <source
+          src={isMobile ? heroVideoMobile : heroVideoDesktop}
+          type="video/mp4"
         />
       </VideoBackground>
 
@@ -302,16 +404,25 @@ const Hero = () => {
           <MobileLineBreak /> Heart of Nob Hill
         </Subheading>
 
-        <CTAAnchor
-          href="https://www.uhaul.com/Locations/Self-Storage-near-Albuquerque-NM-87108/1038931/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={clicked ? "clicked" : ""}
-          onClick={handleCTAClick}
-          aria-label="Reserve a storage unit via U-Haul"
-        >
-          See Storage Options
-        </CTAAnchor>
+        <CTAGroup>
+          <MarqueeWrapper>
+            <MarqueeTrack>
+              <MarqueeContent />
+              <MarqueeContent />
+            </MarqueeTrack>
+          </MarqueeWrapper>
+
+          <CTAAnchor
+            href="https://www.uhaul.com/Locations/Self-Storage-near-Albuquerque-NM-87108/1038931/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={clicked ? "clicked" : ""}
+            onClick={handleCTAClick}
+            aria-label="Reserve a storage unit via U-Haul"
+          >
+            Reserve Now
+          </CTAAnchor>
+        </CTAGroup>
 
         <ContactInfo>
           <PhoneNumber href="tel:505-585-4100">505-585-4100</PhoneNumber>
@@ -320,7 +431,8 @@ const Hero = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            4100 Central Ave SE<br />
+            4100 Central Ave SE
+            <br />
             Albuquerque, NM 87108
           </Address>
         </ContactInfo>

@@ -537,12 +537,18 @@ const CTAButton = styled(Link)`
     box-shadow: 0 8px 30px rgba(255,106,0,.4);
   }
 `;
+const UHAUL_RESERVE_URL =
+  "https://www.uhaul.com/Locations/Self-Storage-near-Albuquerque-NM-87108/1038931/";
 
 // ===== Component =====
 const About = () => {
   const url = "https://nobhillstorage.com/about";
   const [currentSlide, setCurrentSlide] = useState(0);
-  
+  const handleReserve = (e) => {
+  e.preventDefault(); // stop React Router from going to /reservations
+  window.open(UHAUL_RESERVE_URL, "_blank", "noopener,noreferrer"); // new tab
+};
+
   const carouselImages = [
     { src: carousel2, alt: "Nob Hill Storage Facility" },
     { src: carousel4, alt: "Nob Hill Storage Facility" },
@@ -748,9 +754,10 @@ const About = () => {
             <CTAText>
               Reserve your storage unit today and experience the Nob Hill Storage difference.
             </CTAText>
-            <CTAButton to="/reservations">
-              Reserve Now <FiChevronRight />
-            </CTAButton>
+<CTAButton to="#" onClick={handleReserve}>
+  Reserve Now <FiChevronRight />
+</CTAButton>
+
           </CTACard>
         </Container>
       </CTASection>

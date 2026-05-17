@@ -207,8 +207,8 @@ const HeadshotRing = styled.div`
 `;
 
 const Headshot = styled.div`
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid ${THEME.colors.surface};
@@ -381,10 +381,16 @@ const CTAButton = styled(Link)`
     box-shadow: 0 8px 30px rgba(255,106,0,.4);
   }
 `;
+const UHAUL_RESERVE_URL =
+  "https://www.uhaul.com/Locations/Self-Storage-near-Albuquerque-NM-87108/1038931/";
 
 // ===== Component =====
 const Team = () => {
   const url = "https://nobhillstorage.com/team";
+const handleReserve = (e) => {
+  e.preventDefault(); // stops React Router from going to /reservations
+  window.open(UHAUL_RESERVE_URL, "_blank", "noopener,noreferrer"); // new tab
+};
 
   const teamMembers = [
     {
@@ -511,9 +517,11 @@ const Team = () => {
             <CTAText>
               Our team is here to help you find the perfect storage solution.
             </CTAText>
-            <CTAButton to="/reservations">
-              Reserve Now <FiChevronRight />
-            </CTAButton>
+<CTAButton to="#" onClick={handleReserve}>
+  Reserve Now <FiChevronRight />
+</CTAButton>
+
+
           </CTACard>
         </Container>
       </CTASection>

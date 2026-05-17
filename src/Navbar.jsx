@@ -5,6 +5,7 @@ import { scroller } from "react-scroll";
 import mainLogo from "./images/mainlogo.png";
 
 // --- Styled Components ---
+
 const Nav = styled.nav`
   width: 100%;
   position: fixed;
@@ -25,74 +26,13 @@ const NavContent = styled.div`
   align-items: center;
   justify-content: space-between;
   height: 60px;
-  
+
   @media (max-width: 768px) {
     padding-right: 1rem;
   }
 `;
 
-// Promo Banner styles
-const PromoBar = styled.div`
-  width: 100%;
-  background: #ff6a00;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.3rem 0.75rem;
-  min-height: 34px;
-`;
-
-const PromoInner = styled.div`
-  max-width: 1280px;
-  width: 100%;
-  padding: 0 1.25rem 0 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-
-  @media (max-width: 640px) {
-    gap: 0.5rem;
-  }
-`;
-
-const PromoText = styled.span`
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  text-align: center;
-`;
-
-const PromoHighlight = styled.span`
-  color: #ffe9c7;
-  font-weight: 800;
-`;
-
-const PromoLink = styled(RouterLink)`
-  color: #ff6a00;
-  font-weight: 500;
-  font-size: 0.9rem;
-  text-decoration: none;
-  padding: 0.5rem 1.5rem;
-  border-radius: 8px;
-  border: 2px solid #ffffff;
-  background: white;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  white-space: nowrap;
-
-  &:hover {
-    color: white;
-    background: transparent;
-    border-color: white;
-    transform: translateY(-1px);
-  }
-`;
+// --- Nav Elements ---
 
 const LogoLink = styled(RouterLink)`
   display: flex;
@@ -102,11 +42,11 @@ const LogoLink = styled(RouterLink)`
 const Logo = styled.img`
   height: 40px;
   width: auto;
-  
+
   @media (max-width: 768px) {
     height: 32px;
   }
-  
+
   @media (max-width: 480px) {
     height: 28px;
   }
@@ -204,13 +144,28 @@ const Hamburger = styled.div`
     left: 0;
   }
 
-  div:nth-child(1) { top: 0; }
-  div:nth-child(2) { top: 50%; transform: translateY(-50%); }
-  div:nth-child(3) { bottom: 0; }
+  div:nth-child(1) {
+    top: 0;
+  }
+  div:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  div:nth-child(3) {
+    bottom: 0;
+  }
 
-  &.open div:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); }
-  &.open div:nth-child(2) { opacity: 0; }
-  &.open div:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+  &.open div:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  &.open div:nth-child(2) {
+    opacity: 0;
+  }
+  &.open div:nth-child(3) {
+    bottom: 50%;
+    transform: translateY(50%) rotate(-45deg);
+  }
 `;
 
 const MobileMenu = styled.div`
@@ -221,7 +176,6 @@ const MobileMenu = styled.div`
   align-items: center;
   transition: max-height 0.4s ease, padding 0.4s ease;
   padding: ${({ open }) => (open ? "1rem 0" : "0")};
-
   background: repeating-linear-gradient(
     to bottom,
     #ff6a00,
@@ -229,7 +183,8 @@ const MobileMenu = styled.div`
     #e55d00 10px,
     #e55d00 20px
   );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 
   @media (min-width: 769px) {
     display: none;
@@ -244,7 +199,9 @@ const MobileRouterLink = styled(RouterLink)`
   font-size: 1rem;
   transition: color 0.3s ease;
 
-  &:hover { color: #ffe9c7; }
+  &:hover {
+    color: #ffe9c7;
+  }
 `;
 
 const MobileContactLink = styled.button`
@@ -259,7 +216,9 @@ const MobileContactLink = styled.button`
   cursor: pointer;
   font-family: inherit;
 
-  &:hover { color: #ffe9c7; }
+  &:hover {
+    color: #ffe9c7;
+  }
 `;
 
 const MobileHomeLink = styled(RouterLink)`
@@ -270,7 +229,9 @@ const MobileHomeLink = styled(RouterLink)`
   font-size: 1rem;
   transition: color 0.3s ease;
 
-  &:hover { color: #ffe9c7; }
+  &:hover {
+    color: #ffe9c7;
+  }
 `;
 
 const MobileReserveButton = styled(RouterLink)`
@@ -281,16 +242,19 @@ const MobileReserveButton = styled(RouterLink)`
   font-size: 1rem;
   transition: color 0.3s ease;
 
-  &:hover { color: #ffe9c7; }
+  &:hover {
+    color: #ffe9c7;
+  }
 `;
+
+const UHAUL_RESERVE_URL =
+  "https://www.uhaul.com/Locations/Self-Storage-near-Albuquerque-NM-87108/1038931/";
 
 // --- Component ---
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-
-  const isHomePage = location.pathname === "/";
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
 
@@ -299,10 +263,8 @@ const Navbar = () => {
     setMenuOpen(false);
   };
 
-  // Contact Us click handler using react-scroll
   const handleContactClick = () => {
     setMenuOpen(false);
-    
     if (location.pathname === "/") {
       scroller.scrollTo("contact", {
         duration: 500,
@@ -314,7 +276,6 @@ const Navbar = () => {
     }
   };
 
-  // GA4 tracking for Reserve clicks
   const trackReserveClick = useCallback((label) => {
     if (window.gtag) {
       window.gtag("event", "reserve_now_click", {
@@ -327,8 +288,8 @@ const Navbar = () => {
 
   const handleReserveClick = (label) => {
     trackReserveClick(label);
-    window.scrollTo({ top: 0, behavior: "smooth" });
     setMenuOpen(false);
+    window.open(UHAUL_RESERVE_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -341,57 +302,62 @@ const Navbar = () => {
 
           <NavLinks>
             <ReserveButton
-              to="/reservations"
-              onClick={() => handleReserveClick("Navbar Desktop")}
+              to="/reserve"
+              onClick={(e) => {
+                e.preventDefault();
+                handleReserveClick("Navbar Desktop");
+              }}
               aria-label="Reserve a storage unit"
             >
               Reserve Now
             </ReserveButton>
-
-            <StyledRouterLink to="/about" onClick={handleNavClick}>About Us</StyledRouterLink>
-            <StyledRouterLink to="/team" onClick={handleNavClick}>Our Team</StyledRouterLink>
-            <HomeLink to="/" onClick={handleNavClick}>Home</HomeLink>
+            <StyledRouterLink to="/about" onClick={handleNavClick}>
+              About Us
+            </StyledRouterLink>
+            <StyledRouterLink to="/team" onClick={handleNavClick}>
+              Our Team
+            </StyledRouterLink>
+            <HomeLink to="/" onClick={handleNavClick}>
+              Home
+            </HomeLink>
             <ContactLink onClick={handleContactClick}>Contact Us</ContactLink>
           </NavLinks>
 
-          <Hamburger className={menuOpen ? "open" : ""} onClick={toggleMenu}>
+          <Hamburger
+            className={menuOpen ? "open" : ""}
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
+          >
             <div />
             <div />
             <div />
           </Hamburger>
         </NavContent>
 
-        {/* Promo banner - only on homepage */}
-        {isHomePage && (
-          <PromoBar>
-            <PromoInner>
-              <PromoText>
-                <PromoHighlight>20% OFF</PromoHighlight> your first 3 months of storage
-              </PromoText>
-              <PromoLink
-                to="/reservations"
-                onClick={() => handleReserveClick("Navbar Promo Banner")}
-                aria-label="Claim 20% off storage at Nob Hill Storage"
-              >
-                Claim Offer
-              </PromoLink>
-            </PromoInner>
-          </PromoBar>
-        )}
 
         <MobileMenu open={menuOpen}>
           <MobileReserveButton
-            to="/reservations"
-            onClick={() => handleReserveClick("Navbar Mobile")}
+            to="/reserve"
+            onClick={(e) => {
+              e.preventDefault();
+              handleReserveClick("Navbar Mobile");
+            }}
             aria-label="Reserve a storage unit"
           >
             Reserve Now
           </MobileReserveButton>
-
-          <MobileRouterLink to="/about" onClick={handleNavClick}>About Us</MobileRouterLink>
-          <MobileRouterLink to="/team" onClick={handleNavClick}>Our Team</MobileRouterLink>
-          <MobileHomeLink to="/" onClick={handleNavClick}>Home</MobileHomeLink>
-          <MobileContactLink onClick={handleContactClick}>Contact Us</MobileContactLink>
+          <MobileRouterLink to="/about" onClick={handleNavClick}>
+            About Us
+          </MobileRouterLink>
+          <MobileRouterLink to="/team" onClick={handleNavClick}>
+            Our Team
+          </MobileRouterLink>
+          <MobileHomeLink to="/" onClick={handleNavClick}>
+            Home
+          </MobileHomeLink>
+          <MobileContactLink onClick={handleContactClick}>
+            Contact Us
+          </MobileContactLink>
         </MobileMenu>
       </Nav>
     </>
